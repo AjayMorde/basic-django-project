@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | BizConnect{% endblock %}
+
+{% block content %}
+<div class="contact-wrapper">
+    <div class="contact-info">
+        <h1>Contact Us</h1>
+        <p>
+            Have a project in mind or need help with Django?
+            Fill out the form and we’ll get back to you.
+        </p>
+
+        <ul>
+            <li>📍 Pune, India</li>
+            <li>📧 contact@bizconnect.com</li>
+            <li>📞 +91 9XXXXXXXXX</li>
+        </ul>
+    </div>
+
+    <div class="contact-form card">
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+
+            <label>Message</label>
+            <textarea name="message" rows="5" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

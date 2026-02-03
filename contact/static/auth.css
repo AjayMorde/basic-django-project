@@ -1,0 +1,121 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== PAGE BACKGROUND ===== */
+body {
+    min-height: 100vh;
+    background: #f4f6f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== HEADER ===== */
+.auth-header {
+    width: 100%;
+    background: linear-gradient(90deg, #020024, #090979, #00d4ff);
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.auth-logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2ecc71;
+}
+
+/* ===== SOCIAL ICONS (HEADER) ===== */
+.auth-social a {
+    color: #fff;
+    margin-left: 18px;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.auth-social a:hover {
+    color: #2ecc71;
+}
+
+/* ===== AUTH CARD ===== */
+.auth-wrapper {
+    margin-top: 80px;
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== TITLES ===== */
+.auth-wrapper h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+    color: #111;
+}
+
+/* ===== INPUTS ===== */
+.auth-wrapper input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.auth-wrapper input:focus {
+    outline: none;
+    border-color: #2ecc71;
+}
+
+/* ===== BUTTON ===== */
+.auth-wrapper button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: #2ecc71;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.auth-wrapper button:hover {
+    background: #27ae60;
+}
+
+/* ===== LINKS ===== */
+.auth-link {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.auth-link a {
+    text-decoration: none;
+    color: #090979;
+    font-weight: 600;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+/* ===== ERROR MESSAGE ===== */
+.auth-error {
+    background: #ffe6e6;
+    color: #c0392b;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    text-align: center;
+}

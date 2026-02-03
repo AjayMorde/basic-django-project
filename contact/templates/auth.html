@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login / Signup</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<div class="auth-header">
+    <div class="logo">MyLogo</div>
+    <h1>Welcome to Our Platform</h1>
+    <p>Create an account or login to continue</p>
+</div>
+
+{% if error %}
+<p style="color:red; text-align:center;">{{ error }}</p>
+{% endif %}
+
+{% if success %}
+<p style="color:green; text-align:center;">{{ success }}</p>
+{% endif %}
+
+<div class="auth-container">
+
+    <!-- SIGNUP -->
+    <div class="auth-box signup">
+        <h2>Create Account</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit" name="signup">Create Account</button>
+        </form>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="auth-box login">
+        <h2>Already a user?</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit" name="login" class="btn">Login</button>
+        </form>
+
+        <a href="#" class="forgot">Forgot password?</a>
+    </div>
+</div>
+
+<div class="social-footer">
+    <a href="#"><i class="fab fa-linkedin"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+</div>
+
+</body>
+</html>

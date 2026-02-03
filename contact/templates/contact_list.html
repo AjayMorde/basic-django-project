@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Submissions</title>
+    <style>
+        body { font-family: Arial; background: #f5f7fa; padding: 30px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 12px; border: 1px solid #ddd; }
+        th { background: #2563eb; color: white; }
+        tr:nth-child(even) { background: #f1f5f9; }
+        a { color: #2563eb; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<h2>Contact Submissions</h2>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for c in contacts %}
+    <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.message }}</td>
+        <td>{{ c.status }}</td>
+        <td>
+            {% if c.status == "unread" %}
+            <a href="{% url 'mark_as_read' c.id %}">Mark as read</a>
+            {% else %}
+            ✓ Read
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
